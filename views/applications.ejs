@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📊 <%= title %></h1>
+      <p class="subtitle">Track all company registration applications</p>
+    </header>
+
+    <nav>
+      <a href="/">New Registration</a>
+      <a href="/applications">View Applications</a>
+    </nav>
+
+    <div class="applications-container">
+      <% if (registrations.length === 0) { %>
+        <div class="empty-state">
+          <p>No applications submitted yet.</p>
+          <a href="/" class="btn-primary">Submit First Application</a>
+        </div>
+      <% } else { %>
+        <div class="stats-bar">
+          <div class="stat-item">
+            <span class="stat-number"><%= registrations.length %></span>
+            <span class="stat-label">Total Applications</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number"><%= registrations.filter(r => r.status === 'Pending Verification').length %></span>
+            <span class="stat-label">Pending</span>
+          </div>
+        </div>
+
+        <div class="applications-grid">
+          <% registrations.reverse().forEach(function(reg) { %>
+            <div class="application-card">
+              <div class="application-header">
+                <div>
+                  <h3><%= reg.companyName %></h3>
+                  <span class="app-id">#<%= reg.id %></span>
+                </div>
+                <span class="status-badge status-pending"><%= reg.status %></span>
+              </div>
+              
+              <div class="application-body">
+                <div class="app-detail">
+                  <span class="app-label">Company Type:</span>
+                  <span class="app-value"><%= reg.companyType %></span>
+                </div>
+                
+                <div class="app-detail">
+                  <span class="app-label">Location:</span>
+                  <span class="app-value"><%= reg.city %>, <%= reg.state %></span>
+                </div>
+                
+                <div class="app-detail">
+                  <span class="app-label">Contact:</span>
+                  <span class="app-value"><%= reg.email %></span>
+                </div>
+                
+                <div class="app-detail">
+                  <span class="app-label">Phone:</span>
+                  <span class="app-value"><%= reg.phone %></span>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="app-detail">
+                  <span class="app-label">Authorized Capital:</span>
+                  <span class="app-value">₹<%= reg.authorizedCapital.toLocaleString('en-IN') %></span>
+                </div>
+                
+                <div class="app-detail">
+                  <span class="app-label">Paid-Up Capital:</span>
+                  <span class="app-value">₹<%= reg.paidUpCapital.toLocaleString('en-IN') %></span>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="directors-list">
+                  <strong>Directors:</strong>
+                  <ul>
+                    <% reg.directors.forEach(function(director) { %>
+                      <li><%= director.name %> (<%= director.percentage %>%)</li>
+                    <% }); %>
+                  </ul>
+                </div>
+
+                <div class="app-detail">
+                  <span class="app-label">Submitted On:</span>
+                  <span class="app-value"><%= new Date(reg.registeredOn).toLocaleString() %></span>
+                </div>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

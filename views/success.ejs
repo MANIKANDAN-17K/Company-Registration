@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>✅ <%= title %></h1>
+      <p class="subtitle">Your company registration application has been submitted</p>
+    </header>
+
+    <nav>
+      <a href="/">New Registration</a>
+      <a href="/applications">View Applications</a>
+    </nav>
+
+    <div class="success-banner">
+      <h2>🎉 Application Submitted Successfully!</h2>
+      <p>Your application is now under review by the registration authority.</p>
+    </div>
+
+    <div class="success-card">
+      <h3>Application Summary</h3>
+      
+      <div class="summary-section">
+        <h4>Business Information</h4>
+        <div class="detail-row">
+          <span class="detail-label">Application ID:</span>
+          <span class="detail-value"><strong>#<%= registration.id %></strong></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Company Name:</span>
+          <span class="detail-value"><%= registration.companyName %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Company Type:</span>
+          <span class="detail-value"><%= registration.companyType %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Email:</span>
+          <span class="detail-value"><%= registration.email %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Phone:</span>
+          <span class="detail-value"><%= registration.phone %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Address:</span>
+          <span class="detail-value"><%= registration.address %>, <%= registration.city %>, <%= registration.state %> - <%= registration.pincode %></span>
+        </div>
+      </div>
+
+      <div class="summary-section">
+        <h4>Directors/Owners</h4>
+        <% registration.directors.forEach(function(director, index) { %>
+          <div class="director-summary">
+            <strong>Director <%= index + 1 %>:</strong> <%= director.name %> 
+            (PAN: <%= director.pan %>) - <%= director.percentage %>% shareholding
+          </div>
+        <% }); %>
+      </div>
+
+      <div class="summary-section">
+        <h4>Capital Structure</h4>
+        <div class="detail-row">
+          <span class="detail-label">Authorized Capital:</span>
+          <span class="detail-value">₹<%= registration.authorizedCapital.toLocaleString('en-IN') %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Paid-Up Capital:</span>
+          <span class="detail-value">₹<%= registration.paidUpCapital.toLocaleString('en-IN') %></span>
+        </div>
+      </div>
+
+      <div class="summary-section">
+        <h4>Application Status</h4>
+        <div class="detail-row">
+          <span class="detail-label">Current Status:</span>
+          <span class="detail-value">
+            <span class="status-badge status-pending"><%= registration.status %></span>
+          </span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Submitted On:</span>
+          <span class="detail-value"><%= new Date(registration.registeredOn).toLocaleString() %></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <h3>📋 Next Steps</h3>
+      <ol>
+        <li>You will receive a confirmation email at <strong><%= registration.email %></strong></li>
+        <li>Upload required documents (MoA, AoA, ID proofs, address proof)</li>
+        <li>Government verification process will begin (typically 7-15 working days)</li>
+        <li>Certificate of Incorporation will be issued upon approval</li>
+      </ol>
+    </div>
+
+    <div class="action-buttons">
+      <a href="/" class="btn-primary">Register Another Company</a>
+      <a href="/applications" class="btn-secondary">View All Applications</a>
+    </div>
+  </div>
+</body>
+</html>
